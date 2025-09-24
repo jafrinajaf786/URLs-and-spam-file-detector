@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HackTrace AI- Cyber Scanner</title>
+ 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      color: #00ff9c;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+      background-image: radial-gradient(ellipse at center, #000 0%, #020202 100%);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      text-shadow: 0 0 5px #00ff9c, 0 0 10px #00ff9c;
+      margin-bottom: 10px;
+    }
+
+    .terminal {
+      background-color: #111;
+      border: 1px solid #00ff9c;
+      padding: 25px;
+      border-radius: 10px;
+      width: 95%;
+      max-width: 700px;
+      box-shadow: 0 0 20px #00ff9c44;
+      margin: 20px 0;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .form-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #00e3b3;
+      text-shadow: 0 0 4px #00ff9c;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="url"],
+    input[type="file"] {
+      background-color: #000;
+      border: 1px solid #00ff9c;
+      color: #00ff9c;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #000;
+      border: 1px solid #00ff9c;
+      color: #00ff9c;
+      font-family: monospace;
+      font-size: 1rem;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background-color: #00ff9c;
+      color: #000;
+      text-shadow: 0 0 3px #000;
+    }
+
+    .output {
+      margin-top: 15px;
+      background-color: #000;
+      border: 1px dashed #00ff9c;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .prediction {
+      color: #00ff9c;
+      font-weight: bold;
+    }
+
+    .matrix-animation {
+      overflow: hidden;
+      border-right: .15em solid #00ff9c;
+      white-space: nowrap;
+      animation: typing 4s steps(40, end), blink-caret .75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: #00ff9c }
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px #00ff9c44, 0 0 20px #00ff9c22;
+      }
+      to {
+        box-shadow: 0 0 20px #00ff9c99, 0 0 40px #00ff9c55;
+      }
+    }
+
+    .footer {
+      margin-top: auto;
+      font-size: 0.9rem;
+      color: #00916c;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 class="matrix-animation">🛡️ HackTrace AI- A Cyber Scanner</h1>
+ <p>“Trace Every Threat. Terminate Risks.”</p>
+  <!-- URL Threat Detector -->
+  <div class="terminal">
+    <div class="form-title">🔗 URL Threat Detection</div>
+    <form method="post" action="/predict">
+      <input type="url" name="url" placeholder="Enter website URL..." required>
+      <button type="submit">Scan URL</button>
+
+      {% if input_url %}
+        <div class="output">
+          <strong>URL:</strong> {{ input_url }}<br>
+          <strong class="prediction">Predicted Class:</strong> {{ predicted_class }}
+        </div>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- File Scam Detector -->
+  <div class="terminal">
+    <div class="form-title">📁 Spam/Scam File Detection</div>
+    <form method="post" action="/scam/" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <button type="submit">Scan File</button>
+
+      {% if message %}
+        <div class="output">
+          <strong class="prediction">{{ message }}</strong>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="footer">
+    &copy;  Built by Najaf jafri ⚔️
+  </div>
+</body>
+</html>
